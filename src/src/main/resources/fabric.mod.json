@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "nexoesp",
+  "version": "1.0.0",
+  "name": "Nexo Client",
+  "description": "ESP, Nametags, Tracers, KillAura, No Push i No Jump Delay z ClickGUI pod prawym Shiftem.",
+  "authors": ["nexo"],
+  "icon": "assets/nexoesp/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["pl.nexo.esp.NexoEspClient"]
+  },
+  "mixins": ["nexoesp.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

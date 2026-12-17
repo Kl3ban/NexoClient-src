@@ -1,0 +1,66 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+}
+
+loom {
+    mods {
+        nexoesp {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:${project.minecraft_version}")
+    // Minecraft 26.2 ships unobfuscated (official names), so no mappings
+    // dependency is needed/allowed: Loom rejects officialMojangMappings()
+    // with "Cannot use Mojang mappings in a non-obfuscated environment".
+    // Loom 1.19: mod dependencies use the standard configurations
+    // (modImplementation was removed); Loom remaps jars that contain
+    // a fabric.mod.json found on these classpaths.
+    implementation("net.fabricmc:fabric-loader:${project.loader_version}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}")
+}
+
+// Utility: print the resolved compile classpath (used to decompile the
+// original jar WITH Minecraft/Fabric types available, which makes the
+// decompiler emit compilable casts/generics).
+tasks.register('printCompileClasspath') {
+    doLast {
+        sourceSets.main.compileClasspath.each { println it.absolutePath }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    // Recovered decompiled sources: show every compile error at once
+    // instead of javac's default cap of 100, so fixes can be batched.
+    options.compilerArgs += ['-Xmaxerrs', '10000']
+}
+
+// NOTE: this project was reconstructed from the shipped jar (decompiled
+// sources, license system removed - see RAPORT-CLEAN-SRC.md). All sources
+// live in the single main source set (src/main/java); the mod is
+// client-only via fabric.mod.json ("environment": "client").

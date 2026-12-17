@@ -1,0 +1,6 @@
+{
+  "bell": {"sounds": ["nexoesp:bell"]},
+  "crystal": {"sounds": ["nexoesp:crystal"]},
+  "drop": {"sounds": ["nexoesp:drop"]},
+  "open": {"sounds": ["nexoesp:open"]}
+}
